@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET EVS Mock Test - Part 2 (Bilingual)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #e3f2fd; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #1565c0, #42a5f5); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #bbdefb; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #90caf9; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #1565c0; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item { margin-bottom: 10px; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .option-item label:hover { background: #e3f2fd; border-color: #1565c0; }
+        #submit-btn { width: 100%; padding: 15px; background: #1565c0; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #1565c0; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 20px; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Paper-1: పరిసరాల విజ్ఞానం (EVS)</h1>
+        <p>Part 2: జంతువులు - మొక్కలు - నివాసాలు | Animals - Plants - Shelters</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #1565c0; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #1565c0;">Part 2 Completed!</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Quiz</button>
+    </div>
+
+    <div class="footer">
+        <p><strong>Prepared by: A Muninder Raju</strong></p>
+        <p>GHM CHINCHOLI B, District Nirmal</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "కింది వాటిలో 'మొలకల' (Sprouts) ద్వారా లభించే ప్రధాన పోషకం ఏది? | Which is the main nutrient obtained through sprouts?",
+            options: ["ప్రోటీన్లు | Proteins", "కొవ్వులు | Fats", "కార్బోహైడ్రేట్లు | Carbohydrates", "విటమిన్ డి | Vitamin D"],
+            correct: 0
+        },
+        {
+            q: "ఎడారి మొక్కలలో 'పత్ర రంధ్రాలు' (Stomata) తక్కువగా ఉండటానికి కారణం? | Why do desert plants have fewer stomata?",
+            options: ["ఎక్కువ గాలి కోసం | For more air", "నీటి ఆవిరిని తగ్గించడానికి | To reduce water loss (Transpiration)", "ముళ్ళు రావడానికి | To grow thorns", "ఏదీ కాదు | None"],
+            correct: 1
+        },
+        {
+            q: "పులి తన చెవులను వివిధ దిశల్లో తిప్పడం దేనికి సహాయపడుతుంది? | A tiger moving its ears in different directions helps it to?",
+            options: ["ఎగరడానికి | To fly", "శబ్దాలను స్పష్టంగా వినడానికి | To catch sounds from all around", "వేడిని తగ్గించుకోవడానికి | To reduce heat", "ఏదీ కాదు | None"],
+            correct: 1
+        },
+        {
+            q: "పాములు వాసనను దేని ద్వారా గుర్తిస్తాయి? | Through which part do snakes identify smell?",
+            options: ["ముక్కు | Nose", "చర్మం | Skin", "నాలుక | Tongue", "కళ్ళు | Eyes"],
+            correct: 2
+        },
+        {
+            q: "కింది వాటిలో 'కలప'ను ఆహారంగా తీసుకునే జీవి? | Which of the following feeds on wood?",
+            options: ["మిడత | Grasshopper", "చెదపురుగు | Termite", "నత్త | Snail", "ఈగ | Housefly"],
+            correct: 1
+        },
+        {
+            q: "గూడు నిర్మించడానికి 'ఇనుప తీగలు' ఉపయోగించే పక్షి? | Which bird uses iron wires to build its nest?",
+            options: ["పావురం | Pigeon", "పిచుక | Sparrow", "కాకి | Crow", "కోకిల | Cuckoo"],
+            correct: 2
+        },
+        {
+            q: "లడఖ్ లోని 'రెబో' (Rebo) అనగా ఏమిటి? | What is 'Rebo' in Ladakh?",
+            options: ["రాతి ఇల్లు | Stone house", "మంచు ఇల్లు | Igloo", "శంకు ఆకారపు గుడారం | Cone-shaped tent", "నీటి ఇల్లు | Houseboat"],
+            correct: 2
+        },
+        {
+            q: "కింది వాటిలో ఏ మొక్క వేర్లు ఆహారాన్ని నిల్వ చేస్తాయి? | In which plant do roots store food?",
+            options: ["క్యారెట్ | Carrot", "బంగాళదుంప | Potato", "అల్లం | Ginger", "ఉల్లిపాయ | Onion"],
+            correct: 0
+        },
+        {
+            q: "మనుషుల లాగానే కళ్ళు తల ముందు భాగంలో ఉండే పక్షి? | Which bird has eyes in front of its head like humans?",
+            options: ["గ్రద్ద | Eagle", "గుడ్లగూబ | Owl", "రాబందు | Vulture", "చిలుక | Parrot"],
+            correct: 1
+        },
+        {
+            q: "తేనెటీగల పెంపకాన్ని ఏమని పిలుస్తారు? | What is the cultivation of bees called?",
+            options: ["సెరీ కల్చర్ | Sericulture", "పిసి కల్చర్ | Pisciculture", "ఏపి కల్చర్ | Apiculture", "ఫ్లోరీ కల్చర్ | Floriculture"],
+            correct: 2
+        },
+        {
+            q: "ఏ పక్షి తన తలను దాదాపు 270 డిగ్రీల వరకు తిప్పగలదు? | Which bird can rotate its head up to 270 degrees?",
+            options: ["మైన్ | Myna", "గుడ్లగూబ | Owl", "కాకి | Crow", "పిచుక | Sparrow"],
+            correct: 1
+        },
+        {
+            q: "భూమిపై నివసించే అతిపెద్ద జంతువు ఏది? | Which is the largest animal living on land?",
+            options: ["నీలి తిమింగలం | Blue Whale", "ఆఫ్రికన్ ఏనుగు | African Elephant", "జిరాఫీ | Giraffe", "హిప్పోపొటమస్ | Hippopotamus"],
+            correct: 1
+        },
+        {
+            q: "కీటకాలను తినే మొక్క (Insectivorous plant) కు ఉదాహరణ? | Example of an insectivorous plant?",
+            options: ["మల్లె | Jasmine", "నెపెంథిస్ | Nepenthes", "మర్రి | Banyan", "తులసి | Tulsi"],
+            correct: 1
+        },
+        {
+            q: "చేపలు దేని ద్వారా శ్వాసిస్తాయి? | Through which part do fish breathe?",
+            options: ["ముక్కు | Nose", "చర్మం | Skin", "మొప్పలు | Gills", "ఊపిరితిత్తులు | Lungs"],
+            correct: 2
+        },
+        {
+            q: "కాశ్మీర్ లోని నీటి ఇళ్లను ఏమంటారు? | What are the houseboats in Kashmir called?",
+            options: ["రెబో | Rebo", "డోంగా | Donga", "లేఖ | Lekha", "ఇగ్లూ | Igloo"],
+            correct: 1
+        },
+        {
+            q: "ముక్కుతో చెట్టు కాండానికి రంధ్రం చేసే పక్షి? | Which bird makes holes in tree trunks with its beak?",
+            options: ["వడ్రంగి పిట్ట | Woodpecker", "హంస | Swan", "కోకిల | Cuckoo", "పిచుక | Sparrow"],
+            correct: 0
+        },
+        {
+            q: "నెమరువేసే జంతువులకు ఉండే కడుపు గదుల సంఖ్య? | Number of stomach compartments in ruminants?",
+            options: ["1", "2", "3", "4"],
+            correct: 3
+        },
+        {
+            q: "ఎడారి ఓడ అని దేనిని పిలుస్తారు? | Which animal is called the ship of the desert?",
+            options: ["గుర్రం | Horse", "ఒంటె | Camel", "ఏనుగు | Elephant", "గాడిద | Donkey"],
+            correct: 1
+        },
+        {
+            q: "మొక్కలలో బాష్పోత్సేకం (Transpiration) ఎక్కడ జరుగుతుంది? | Where does transpiration occur in plants?",
+            options: ["వేర్లు | Roots", "ఆకులు | Leaves", "కాండం | Stem", "పువ్వులు | Flowers"],
+            correct: 1
+        },
+        {
+            q: "పట్టు పురుగుల ఆహారం ఏమిటి? | What is the food of silkworms?",
+            options: ["వేప ఆకులు | Neem leaves", "మల్బరీ ఆకులు | Mulberry leaves", "తులసి ఆకులు | Tulsi leaves", "గడ్డి | Grass"],
+            correct: 1
+        },
+        {
+            q: "కింది వాటిలో వలస పక్షి (Migratory bird) ఏది? | Which of the following is a migratory bird?",
+            options: ["పిచుక | Sparrow", "సైబీరియన్ కొంగ | Siberian Crane", "కాకి | Crow", "నెమలి | Peacock"],
+            correct: 1
+        },
+        {
+            q: "ఏనుగులు గుంపులుగా నివసిస్తాయి. ఆ గుంపుకు నాయకత్వం వహించేది ఎవరు? | Elephants live in herds. Who leads the herd?",
+            options: ["వయసైన మగ ఏనుగు | Old male", "వయసైన ఆడ ఏనుగు | Oldest female", "చిన్న ఏనుగు | Baby elephant", "బలమైన మగ ఏనుగు | Strong male"],
+            correct: 1
+        },
+        {
+            q: "మొక్కలలో వేర్ల ప్రధాన విధి ఏమిటి? | What is the primary function of roots in plants?",
+            options: ["ఆహారం వండటం | Cooking food", "నీరు, ఖనిజాలను పీల్చుకోవడం | Absorbing water and minerals", "గాలి పీల్చుకోవడం | Breathing air", "పువ్వులు పూయడం | Producing flowers"],
+            correct: 1
+        },
+        {
+            q: "తేనెటీగల గుంపులో గుడ్లు పెట్టేది ఎవరు? | Who lays eggs in a bee colony?",
+            options: ["పని ఈగలు | Worker bees", "మగ ఈగలు | Drones", "రాణి ఈగ | Queen bee", "అన్నీ | All"],
+            correct: 2
+        },
+        {
+            q: "కింది వాటిలో ఏది 'శీతాకాల సుప్తవస్థ' (Hibernation) లోకి వెళ్తుంది? | Which of the following goes into hibernation?",
+            options: ["కుక్క | Dog", "ఎలుగుబంటి | Bear", "కోతి | Monkey", "ఆవు | Cow"],
+            correct: 1
+        },
+        {
+            q: "మర్రి చెట్టు నుండి వేలాడే ఊడలు నిజానికి ఏమిటి? | What are the hanging structures of a Banyan tree?",
+            options: ["ఆకులు | Leaves", "కొమ్మలు | Branches", "వేర్లు | Roots", "పండ్లు | Fruits"],
+            correct: 2
+        },
+        {
+            q: "నిలకడగా ఉన్న నీటిలో దోమలు పెరగకుండా ఏమి చల్లాలి? | What should be sprayed on stagnant water to prevent mosquitoes?",
+            options: ["నీరు | Water", "నూనె / కిరోసిన్ | Oil / Kerosene", "పాలు | Milk", "చక్కెర | Sugar"],
+            correct: 1
+        },
+        {
+            q: "ముళ్ళను ఆకులుగా మార్చుకున్న మొక్క? | Plant that has leaves modified into spines?",
+            options: ["కలబంద / బ్రహ్మజెముడు | Cactus", "రోజా | Rose", "మల్లె | Jasmine", "వేప | Neem"],
+            correct: 0
+        },
+        {
+            q: "పెంగ్విన్లు ఎక్కడ నివసిస్తాయి? | Where do penguins live?",
+            options: ["ఎడారిలో | Deserts", "అడవుల్లో | Forests", "మంచు ప్రాంతాల్లో (Polar regions)", "నదుల్లో | Rivers"],
+            correct: 2
+        },
+        {
+            q: "కింది వాటిలో విత్తనాలు లేని పండు? | Which of the following is a seedless fruit?",
+            options: ["మామిడి | Mango", "నిమ్మ | Lemon", "అరటి | Banana", "జామ | Guava"],
+            correct: 2
+        }
+    ];
+
+    let timer;
+    let timeLeft = 1800;
+
+    function startTimer() {
+        timer = setInterval(() => {
+            timeLeft--;
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('timer').innerText = `Time Left: ${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            if (timeLeft <= 0) { clearInterval(timer); submitQuiz(); }
+        }, 1000);
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${index + 1}. ${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        clearInterval(timer);
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Q${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'None' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+
+    window.onload = () => { renderQuestions(); startTimer(); };
+</script>
+</body>
+</html>
